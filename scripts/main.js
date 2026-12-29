@@ -113,7 +113,6 @@
 
     function buildBeatGrid() {
       beatGrid.innerHTML = "";
-      beatGrid.style.gridTemplateColumns = "repeat(" + state.timeSig + ", minmax(0, 1fr))";
       for (var index = 0; index < state.timeSig; index++) {
         var button = document.createElement("button");
         button.type = "button";
@@ -300,8 +299,9 @@
     tapButton.addEventListener("click", tapTempo);
 
     themeButton.addEventListener("click", function() {
-      if (state.theme === "dark") state.theme = "light";
-      else state.theme = "dark";
+      var currentlyDark = state.theme === "dark" ||
+        (!state.theme && root.matchMedia && root.matchMedia("(prefers-color-scheme: dark)").matches);
+      state.theme = currentlyDark ? "light" : "dark";
       applyTheme();
       persist();
     });
