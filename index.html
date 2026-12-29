@@ -43,8 +43,8 @@
 html,body{margin:0;min-height:100%;background:var(--bg)}
 body{
   color:var(--text);font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;display:flex;justify-content:center;align-items:flex-start;
-  padding:20px 12px 36px;
+  min-height:100vh;display:flex;justify-content:center;align-items:center;
+  padding:10px 12px 14px;
   background:
     radial-gradient(500px 300px at 50% -100px,var(--glow) 0,transparent 68%),
     linear-gradient(180deg,var(--bg2),var(--bg));
@@ -52,8 +52,8 @@ body{
 .stage{width:100%;max-width:420px}
 
 .nameplate{
-  height:46px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 6px 12px;color:var(--text)
+  height:40px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 6px 6px;color:var(--text)
 }
 .nameplate>div:first-child{display:flex;align-items:center;gap:14px}
 .nameplate .brand{
@@ -84,7 +84,7 @@ body{
 .readout-section{
   position:relative;display:grid;grid-template-columns:1fr auto 1fr;
   grid-template-rows:auto auto;align-items:center;justify-items:center;
-  gap:7px 14px;padding:17px 20px 12px;border-bottom:1px solid var(--line-3);
+  gap:5px 12px;padding:13px 18px 8px;border-bottom:1px solid var(--line-3);
   background:linear-gradient(180deg,var(--panel-hi),var(--panel-mid))
 }
 .readout-section:before{
@@ -92,13 +92,13 @@ body{
   font-size:8px;font-weight:bold;letter-spacing:.18em;color:var(--dim-2)
 }
 .digital-display{
-  grid-column:2;grid-row:1;display:flex;align-items:baseline;gap:9px;padding:4px 10px;
+  grid-column:2;grid-row:1;display:flex;align-items:baseline;gap:8px;padding:3px 8px;
   border:1px solid var(--lcd-line);border-radius:4px;background:var(--lcd);
   box-shadow:inset 0 2px 8px #000,0 1px 0 rgba(255,255,255,.04);
 }
 .bpm-number{
   width:4.3ch;border:0;outline:0;background:transparent;color:var(--accent);
-  font:700 38px/1 "Courier New",monospace;text-align:right;letter-spacing:.03em;
+  font:700 34px/1 "Courier New",monospace;text-align:right;letter-spacing:.03em;
   text-shadow:0 0 14px rgba(255,106,42,.22);font-variant-numeric:tabular-nums
 }
 .panel.extreme .bpm-number{color:var(--danger);text-shadow:0 0 14px rgba(255,76,76,.3)}
@@ -117,9 +117,9 @@ body{
 
 .dial-section{
   position:relative;display:flex;flex-direction:column;align-items:center;
-  padding:18px 24px 7px;touch-action:none
+  padding:7px 18px 2px;touch-action:none
 }
-.tach{width:min(100%,410px);height:auto;display:block;user-select:none}
+.tach{height:clamp(180px,31vh,270px);width:auto;max-width:100%;display:block;user-select:none}
 .tach .track{fill:none;stroke:var(--dial-track);stroke-width:12;stroke-linecap:butt}
 .tach .progress{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:butt;filter:drop-shadow(0 0 5px rgba(255,106,42,.18))}
 .panel.extreme .tach .progress{stroke:var(--danger)}
@@ -129,21 +129,21 @@ body{
 .tach .needle{stroke:var(--needle);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(0,0,0,.35))}
 .tach .hub{fill:var(--hub);stroke:var(--hub-ring);stroke-width:2}
 .tach .hub-dot{fill:var(--accent);filter:drop-shadow(0 0 5px rgba(255,106,42,.5))}
-.dial-hint{font-size:9px;color:var(--dim-2);margin-top:-1px;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.dial-hint{font-size:8px;color:var(--dim-2);margin-top:-2px;letter-spacing:.06em;text-transform:uppercase;text-align:center}
 
 .transport{
-  display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;
+  display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 14px;
   border-top:1px solid var(--line-3);border-bottom:1px solid var(--line-3);background:var(--panel-lo)
 }
 .step-btn{
-  min-width:53px;height:30px;border:1px solid var(--line-2);border-radius:4px;
+  min-width:48px;height:28px;border:1px solid var(--line-2);border-radius:4px;
   background:linear-gradient(var(--btn-hi),var(--btn-lo));color:var(--btn-text);
   font:700 10px "Courier New",monospace;cursor:pointer
 }
 .step-btn:hover{border-color:var(--dial-tick);color:var(--text)}
 .step-btn:active{transform:translateY(1px)}
 .play-btn{
-  width:46px;height:34px;margin:0 7px;border:1px solid #ff824b;border-radius:5px;
+  width:42px;height:32px;margin:0 5px;border:1px solid #ff824b;border-radius:5px;
   background:linear-gradient(180deg,#ff7d3e,#d94d17);color:#fff;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 3px 12px rgba(255,106,42,.22),inset 0 1px rgba(255,255,255,.25)
@@ -152,27 +152,27 @@ body{
 .panel.extreme .play-btn{background:linear-gradient(#ff5c5c,#b72f2f);border-color:#ff7777}
 
 .presets{
-  display:flex;gap:5px;overflow-x:auto;padding:8px 18px 9px;margin:0;
+  display:flex;gap:5px;overflow-x:auto;padding:6px 14px 7px;margin:0;
   background:var(--strip);border-bottom:1px solid var(--line-3);scrollbar-width:thin
 }
 .presets::-webkit-scrollbar{height:3px}
 .presets::-webkit-scrollbar-thumb{background:var(--line-2)}
 .presets button{
-  flex:none;min-width:43px;padding:6px 9px;border:1px solid var(--line);border-radius:3px;
+  flex:none;min-width:40px;padding:5px 8px;border:1px solid var(--line);border-radius:3px;
   background:var(--surface);color:var(--dim-2);font:700 9px "Courier New",monospace;cursor:pointer
 }
 .presets button:hover{color:var(--text);border-color:var(--dial-tick);background:var(--surface-3)}
 .presets button.hot{color:var(--accent);border-color:#653b2b}
 
 .grid-caption{
-  margin:0;padding:10px 18px 5px;color:var(--dim-2);font-size:8px;
+  margin:0;padding:7px 14px 3px;color:var(--dim-2);font-size:8px;
   text-transform:uppercase;letter-spacing:.14em;text-align:left
 }
 .beat-grid{
-  display:flex;justify-content:flex-start;gap:7px;flex-wrap:wrap;padding:5px 18px 9px
+  display:flex;justify-content:flex-start;gap:5px;flex-wrap:wrap;padding:3px 14px 6px
 }
 .beat-dot{
-  width:34px;height:28px;border:1px solid var(--line);border-radius:3px;background:var(--surface);
+  width:31px;height:25px;border:1px solid var(--line);border-radius:3px;background:var(--surface);
   cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;
   transition:transform .08s,border-color .12s,background .12s
 }
@@ -187,7 +187,7 @@ body{
 .beat-dot[data-level="2"]::after{background:var(--teal);width:8px;height:8px}
 .beat-dot[data-level="3"]{border-color:var(--accent);background:rgba(255,106,42,.08)}
 .beat-dot[data-level="3"]::after{background:var(--accent);width:10px;height:10px;box-shadow:0 0 6px rgba(255,106,42,.35)}
-.beat-legend{display:flex;gap:14px;padding:0 18px 11px;font-size:8px;color:var(--dim-2)}
+.beat-legend{display:flex;gap:12px;padding:0 14px 8px;font-size:7.5px;color:var(--dim-2)}
 .beat-legend span{display:inline-flex;align-items:center;gap:4px}
 .beat-legend i{width:6px;height:6px;border-radius:50%;display:inline-block;border:1px solid var(--dial-tick)}
 .beat-legend i.lvl0{background:transparent}
@@ -199,18 +199,18 @@ body{
   display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0;
   border-top:1px solid var(--line);background:var(--line)
 }
-.control{display:flex;flex-direction:column;gap:7px;padding:10px 14px;background:var(--surface)}
+.control{display:flex;flex-direction:column;gap:5px;padding:7px 11px;background:var(--surface)}
 .control label{font-size:8px;color:var(--dim-2);font-weight:bold;letter-spacing:.13em;text-transform:uppercase}
 .stepper{
   display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line-2);
-  background:var(--surface-2);border-radius:3px;padding:2px;height:30px
+  background:var(--surface-2);border-radius:3px;padding:2px;height:28px
 }
 .stepper button{border:0;background:var(--surface-3);color:var(--btn-text);width:27px;height:24px;border-radius:2px;cursor:pointer}
 .stepper button:hover{filter:brightness(1.15);color:var(--text)}
 .stepper .val{font:700 11px "Courier New",monospace;color:var(--text)}
 select{
   border:1px solid var(--line-2);background:var(--surface-2);color:var(--text);border-radius:3px;
-  height:30px;padding:0 8px;font:10px Arial,sans-serif;cursor:pointer;outline:0
+  height:28px;padding:0 8px;font:10px Arial,sans-serif;cursor:pointer;outline:0
 }
 .volume-control{grid-column:1/-1}
 .volume-row{display:flex;align-items:center;gap:10px}
@@ -220,8 +220,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:18px;border:0;border-radiu
 .vol-icon{color:var(--dim-2);font-size:11px;width:14px;text-align:center}
 
 .tap-btn{
-  width:calc(100% - 28px);margin:11px 14px 14px;border:1px solid var(--line-2);
-  background:linear-gradient(var(--btn-hi),var(--btn-lo));color:var(--text);border-radius:4px;padding:9px;
+  width:calc(100% - 20px);margin:8px 10px 10px;border:1px solid var(--line-2);
+  background:linear-gradient(var(--btn-hi),var(--btn-lo));color:var(--text);border-radius:4px;padding:8px;
   font:700 11px "Courier New",monospace;letter-spacing:.16em;cursor:pointer
 }
 .tap-btn:hover{border-color:var(--dial-tick)}
@@ -237,19 +237,41 @@ button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-v
 }
 
 @media(max-width:560px){
-  body{padding:12px 8px 30px}
-  .nameplate{height:40px}
+  body{padding:6px 7px 9px}
+  .nameplate{height:34px}
   .nameplate .tagline{display:none}
-  .readout-section{padding-left:14px;padding-right:14px}
-  .readout-section:before{left:14px}
-  .sub-readout{font-size:9px}
-  .bpm-number{font-size:36px}
-  .zone-flag{right:14px;font-size:8px}
-  .transport{padding-left:10px;padding-right:10px}
-  .step-btn{min-width:43px}
-  .play-btn{margin:0 3px}
-  .presets,.beat-grid,.beat-legend,.grid-caption{padding-left:14px;padding-right:14px}
-  .control{padding:11px 12px}
+  .readout-section{padding-left:12px;padding-right:12px}
+  .readout-section:before{left:12px}
+  .sub-readout{font-size:8px}
+  .bpm-number{font-size:32px}
+  .zone-flag{right:12px;font-size:8px}
+  .transport{padding-left:7px;padding-right:7px}
+  .step-btn{min-width:39px}
+  .play-btn{margin:0 2px}
+  .presets,.beat-grid,.beat-legend,.grid-caption{padding-left:12px;padding-right:12px}
+  .control{padding:7px 9px}
+}
+@media(max-height:760px){
+  body{padding-top:5px;padding-bottom:7px}
+  .tach{height:clamp(160px,29vh,225px)}
+  .dial-section{padding-top:4px;padding-bottom:1px}
+  .readout-section{padding-top:10px;padding-bottom:6px}
+  .transport{padding-top:6px;padding-bottom:6px}
+  .presets{padding-top:5px;padding-bottom:5px}
+  .grid-caption{padding-top:5px;padding-bottom:2px}
+  .beat-grid{padding-top:2px;padding-bottom:4px}
+  .beat-legend{padding-bottom:6px}
+  .control{padding-top:6px;padding-bottom:6px}
+  .tap-btn{margin-top:6px;margin-bottom:7px;padding:7px}
+}
+@media(max-height:650px){
+  .nameplate{height:30px}
+  .tach{height:clamp(145px,25vh,185px)}
+  .beat-dot{width:28px;height:23px}
+  .controls-grid .control{gap:4px;padding:5px 8px}
+  .stepper{height:25px}
+  select{height:25px}
+  .tap-btn{margin-top:4px;margin-bottom:5px;padding:6px}
 }
 @media(prefers-reduced-motion:reduce){
   .step-btn,.play-btn,.beat-dot,.zone-flag{transition:none}
