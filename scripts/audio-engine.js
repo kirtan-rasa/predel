@@ -3,6 +3,75 @@
 
   var Predel = root.Predel = root.Predel || {};
 
+  var PATTERNS = {
+    quarter: [
+      { at: 0, kind: "beat" }
+    ],
+    eighth: [
+      { at: 0, kind: "beat" },
+      { at: 0.5, kind: "tick" }
+    ],
+    eighthOffbeat: [
+      { at: 0, kind: "beat" },
+      { at: 0.5, kind: "accent" }
+    ],
+    triplet: [
+      { at: 0, kind: "beat" },
+      { at: 1 / 3, kind: "tick" },
+      { at: 2 / 3, kind: "tick" }
+    ],
+    tripletOffbeat: [
+      { at: 0, kind: "beat" },
+      { at: 1 / 3, kind: "tick" },
+      { at: 2 / 3, kind: "accent" }
+    ],
+    dotted: [
+      { at: 0, kind: "beat" },
+      { at: 0.75, kind: "accent" }
+    ],
+    sixteenth: [
+      { at: 0, kind: "beat" },
+      { at: 0.25, kind: "tick" },
+      { at: 0.5, kind: "tick" },
+      { at: 0.75, kind: "tick" }
+    ],
+    quintuplet: [
+      { at: 0, kind: "beat" },
+      { at: 1 / 5, kind: "tick" },
+      { at: 2 / 5, kind: "tick" },
+      { at: 3 / 5, kind: "tick" },
+      { at: 4 / 5, kind: "tick" }
+    ],
+    sextuplet: [
+      { at: 0, kind: "beat" },
+      { at: 1 / 6, kind: "tick" },
+      { at: 2 / 6, kind: "tick" },
+      { at: 3 / 6, kind: "tick" },
+      { at: 4 / 6, kind: "tick" },
+      { at: 5 / 6, kind: "tick" }
+    ],
+    thirtysecond: [
+      { at: 0, kind: "beat" },
+      { at: 1 / 8, kind: "tick" },
+      { at: 2 / 8, kind: "tick" },
+      { at: 3 / 8, kind: "tick" },
+      { at: 4 / 8, kind: "tick" },
+      { at: 5 / 8, kind: "tick" },
+      { at: 6 / 8, kind: "tick" },
+      { at: 7 / 8, kind: "tick" }
+    ]
+  };
+
+  var FREQUENCIES = {
+    click: { tick: 850, normal: 1200, medium: 1450, strong: 1750 },
+    beep: { tick: 880, normal: 1320, medium: 1560, strong: 1850 },
+    wood: { tick: 700, normal: 1000, medium: 1220, strong: 1500 },
+    cowbell: { tick: 520, normal: 700, medium: 800, strong: 950 }
+  };
+  var WAVEFORMS = { click: "sine", beep: "square", wood: "triangle", cowbell: "square" };
+  var PEAKS = { tick: 0.45, normal: 0.72, medium: 0.88, strong: 1 };
+  var ACCENT_TYPES = ["", "normal", "medium", "strong"];
+
   function createAudioEngine(options) {
     var getState = options.getState;
     var onBeat = options.onBeat || function() {};
@@ -14,22 +83,12 @@
     var playing = false;
     var lookaheadMs = 25;
     var scheduleAheadSeconds = 0.1;
-    var nextNoteTime = 0;
-    var currentSub = 0;
+    var nextBeatTime = 0;
+    var currentBeat = 0;
     var schedulerTimer = null;
     var drawFrame = null;
     var noteQueue = [];
     var lastBeatTime = 0;
-
-    var FREQUENCIES = {
-      click: { tick: 850, normal: 1200, medium: 1450, strong: 1750 },
-      beep: { tick: 880, normal: 1320, medium: 1560, strong: 1850 },
-      wood: { tick: 700, normal: 1000, medium: 1220, strong: 1500 },
-      cowbell: { tick: 520, normal: 700, medium: 800, strong: 950 }
-    };
-    var WAVEFORMS = { click: "sine", beep: "square", wood: "triangle", cowbell: "square" };
-    var PEAKS = { tick: 0.45, normal: 0.72, medium: 0.88, strong: 1 };
-    var ACCENT_TYPES = ["", "normal", "medium", "strong"];
 
     function ensureAudio() {
       if (!audioContext) {
@@ -49,7 +108,12 @@
       }
 
       if (audioContext.state === "suspended") {
-        audioContext.resume().catch(function() {});
+        try {
+          var resumeResult = audioContext.resume();
+          if (resumeResult && typeof resumeResult.catch === "function") resumeResult.catch(function() {});
+        } catch (error) {
+          return false;
+        }
       }
       return true;
     }
@@ -61,10 +125,8 @@
       var oscillator = audioContext.createOscillator();
       var envelope = audioContext.createGain();
       var frequency = frequencySet[kind] || frequencySet.normal;
-      var decay = Math.max(0.001, Math.min(
-        duration * 0.85,
-        style === "cowbell" ? 0.09 : (kind === "strong" ? 0.045 : 0.035)
-      ));
+      var decayLimit = style === "cowbell" ? 0.09 : (kind === "strong" ? 0.045 : 0.035);
+      var decay = Math.max(0.001, Math.min(duration * 0.85, decayLimit));
 
       oscillator.type = WAVEFORMS[style] || "sine";
       oscillator.frequency.setValueAtTime(frequency, time);
@@ -94,63 +156,59 @@
       };
     }
 
-    function scheduleNote(subIndex, time) {
-      var state = getState();
-      var subdivision = state.subdivision;
-      var beatIndex = Math.floor(subIndex / subdivision) % state.timeSig;
-      var isBeatStart = subIndex % subdivision === 0;
-      var secondsPerSubdivision = (60 / state.bpm) / subdivision;
+    function scheduleBeat(beatIndex, beatTime, state) {
+      var pattern = PATTERNS[state.subdivision] || PATTERNS.quarter;
+      var beatDuration = 60 / state.bpm;
 
-      noteQueue.push({ subIndex: subIndex, time: time });
-      if (!isBeatStart) {
-        playClick(time, "tick", secondsPerSubdivision);
-        return;
-      }
+      pattern.forEach(function(event) {
+        var time = beatTime + beatDuration * event.at;
+        if (event.kind === "beat") {
+          var accent = state.accents[beatIndex] === undefined ? 1 : state.accents[beatIndex];
+          if (accent !== 0) {
+            playClick(time, ACCENT_TYPES[accent] || "normal", beatDuration / pattern.length);
+          }
+          noteQueue.push({ time: time, beatIndex: beatIndex, isBeat: true });
+          return;
+        }
 
-      var accent = state.accents[beatIndex] === undefined ? 1 : state.accents[beatIndex];
-      if (accent === 0) return;
-      playClick(time, ACCENT_TYPES[accent] || "normal", secondsPerSubdivision);
-    }
-
-    function advanceNote() {
-      var state = getState();
-      nextNoteTime += (60 / state.bpm) / state.subdivision;
-      currentSub = (currentSub + 1) % (state.timeSig * state.subdivision);
+        playClick(time, event.kind === "accent" ? "medium" : "tick", beatDuration / pattern.length);
+        noteQueue.push({ time: time, beatIndex: beatIndex, isBeat: false });
+      });
+      return pattern.length;
     }
 
     function schedule() {
       if (!playing || !audioContext) return;
 
-      // Recover cleanly after the browser has suspended or throttled the page.
-      if (nextNoteTime < audioContext.currentTime - 0.05) {
-        nextNoteTime = audioContext.currentTime + 0.02;
+      if (nextBeatTime < audioContext.currentTime - 0.05) {
+        nextBeatTime = audioContext.currentTime + 0.02;
         noteQueue.length = 0;
       }
 
-      var guard = 0;
-      while (nextNoteTime < audioContext.currentTime + scheduleAheadSeconds && guard++ < 600) {
-        scheduleNote(currentSub, nextNoteTime);
-        advanceNote();
+      var scheduledEvents = 0;
+      while (nextBeatTime < audioContext.currentTime + scheduleAheadSeconds && scheduledEvents < 600) {
+        var state = getState();
+        var pattern = PATTERNS[state.subdivision] || PATTERNS.quarter;
+        if (scheduledEvents > 0 && scheduledEvents + pattern.length > 600) break;
+
+        scheduledEvents += scheduleBeat(currentBeat, nextBeatTime, state);
+        nextBeatTime += 60 / state.bpm;
+        currentBeat = (currentBeat + 1) % state.timeSig;
       }
+
       schedulerTimer = root.setTimeout(schedule, lookaheadMs);
     }
 
     function draw() {
       if (!playing || !audioContext) return;
 
-      var dueNote = null;
       while (noteQueue.length && noteQueue[0].time < audioContext.currentTime) {
-        dueNote = noteQueue.shift();
-      }
-
-      if (dueNote) {
-        var state = getState();
-        if (dueNote.subIndex % state.subdivision === 0) {
-          var beatIndex = Math.floor(dueNote.subIndex / state.subdivision) % state.timeSig;
+        var event = noteQueue.shift();
+        if (event.isBeat) {
           var now = root.performance.now();
-          if (now - lastBeatTime > 8) {
+          if (now - lastBeatTime > 5) {
             lastBeatTime = now;
-            onBeat(beatIndex);
+            onBeat(event.beatIndex);
           }
         }
       }
@@ -161,9 +219,9 @@
       if (playing) return true;
       if (!ensureAudio()) return false;
 
-      currentSub = 0;
+      currentBeat = 0;
       noteQueue = [];
-      nextNoteTime = audioContext.currentTime + 0.05;
+      nextBeatTime = audioContext.currentTime + 0.05;
       playing = true;
       schedule();
       drawFrame = root.requestAnimationFrame(draw);
@@ -191,11 +249,28 @@
       if (masterGain) masterGain.gain.value = value;
     }
 
+    function testSound() {
+      if (!ensureAudio()) return false;
+      if (getState().volume <= 0.01) return false;
+      playClick(audioContext.currentTime + 0.025, "strong", 0.12);
+      return true;
+    }
+
+    function getMuteReason(state) {
+      if (state.volume <= 0.01) return "volume";
+      var pattern = PATTERNS[state.subdivision] || PATTERNS.quarter;
+      var hasSubdivisions = pattern.some(function(event) { return event.at > 0; });
+      var allBeatsMuted = state.accents.every(function(level) { return level === 0; });
+      return allBeatsMuted && !hasSubdivisions ? "accents" : "";
+    }
+
     return {
       start: start,
       stop: stop,
       toggle: toggle,
       setVolume: setVolume,
+      testSound: testSound,
+      getMuteReason: getMuteReason,
       isPlaying: function() { return playing; }
     };
   }

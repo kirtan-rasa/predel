@@ -1,97 +1,52 @@
 @media (max-width: 520px) {
-  body { padding: 9px 7px; }
-  .stage { max-width: 466px; }
-  .nameplate { min-height: 36px; padding-bottom: 6px; }
-  .brand { font-size: 17px; }
-  .tagline { font-size: 7px; padding-left: 9px; }
-  .instrument { padding: 9px 9px 10px; }
-  .screen { padding: 9px 8px 8px; }
-  .readout-section { gap: 7px; }
-  .meta-item { min-width: 72px; padding: 3px 8px; }
-  .meta-item strong { font-size: 20px; }
-  .meta-item:nth-child(2) strong { font-size: 13px; }
-  .tach { width: min(100%, 355px); }
-  .controls { grid-template-columns: .95fr 1fr 1fr 1.1fr; }
-  .control { padding-left: 6px; padding-right: 6px; }
-  .control select { font-size: 8px; }
-  .presets-row { gap: 7px; }
-  .presets-label { font-size: 6px; }
+  body { padding: 10px 8px; }
+  .stage { max-width: 490px; }
+  .nameplate { min-height: 37px; padding-bottom: 6px; }
+  .instrument { padding: 9px; border-radius: 10px; }
+  .tempo-screen { padding: 10px 10px 9px; }
+  .tempo-main { grid-template-columns: minmax(0, 1fr) 54px; gap: 8px; }
+  .bpm-number { height: 58px; font-size: clamp(42px, 12vw, 58px); }
+  .play-btn { width: 51px; height: 51px; }
+  .beat-dot { height: 36px; }
+  .control { padding-left: 7px; padding-right: 7px; }
+  .sound-row { gap: 9px; padding-left: 7px; padding-right: 7px; }
+  .reminder-toggle { font-size: 8px; }
+  .test-sound-btn { padding: 0 6px; font-size: 6px; }
 }
 
 @media (max-width: 390px) {
-  .brand-lockup { gap: 8px; }
-  .tagline { max-width: 100px; white-space: normal; line-height: 1.25; }
-  .theme-toggle { width: 30px; height: 27px; }
-  .instrument { padding: 8px 7px 9px; }
-  .screen { padding: 8px 7px; }
-  .readout-section { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
-  .bpm-number { font-size: 34px; }
-  .meta-item { min-width: 61px; padding: 2px 5px; }
-  .meta-item span { font-size: 7px; letter-spacing: .06em; }
-  .meta-item strong { font-size: 18px; }
-  .meta-item:nth-child(2) strong { font-size: 11px; }
+  .brand { font-size: 17px; }
+  .instrument { padding: 7px; }
+  .tempo-screen { padding: 8px; }
+  .tempo-main { grid-template-columns: minmax(0, 1fr) 47px; }
+  .bpm-number { height: 51px; font-size: 40px; }
+  .play-btn { width: 45px; height: 45px; }
+  .beat-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .beat-hint { font-size: 6px; }
   .beat-grid { gap: 3px; }
-  .beat-dot { height: 26px; padding: 0 4px; }
-  .beat-legend { gap: 6px 9px; font-size: 6.5px; }
-  .transport { gap: 3px; }
-  .step-btn, .play-btn { height: 30px; font-size: 9px; }
-  .presets-label { display: none; }
-  .presets { width: 100%; }
-  .controls { grid-template-columns: 1fr 1fr; }
-  .control { min-height: 55px; padding: 7px 9px; }
+  .beat-dot { height: 32px; padding-left: 6px; }
+  .beat-legend { gap: 5px 8px; font-size: 6px; }
+  .control-grid { grid-template-columns: 1fr 1fr; }
+  .control { min-height: 57px; padding: 7px 8px; }
   .control:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-  .control:nth-child(4) { border-top: 1px solid var(--line); }
+  .subdivision-control { border-left: 1px solid var(--line) !important; }
+  .sound-row { grid-template-columns: 1fr; gap: 10px; }
+  .sound-tools { justify-content: space-between; }
+  .reminder-toggle { font-size: 9px; }
+  .test-sound-btn { font-size: 7px; padding: 0 8px; }
 }
 
-@media (max-height: 760px) and (min-width: 521px) {
-  body { padding-top: 6px; padding-bottom: 6px; }
-  .nameplate { min-height: 34px; padding-bottom: 4px; }
-  .instrument { padding-top: 8px; padding-bottom: 8px; }
-  .instrument-topline { height: 14px; }
-  .screen { padding-top: 7px; padding-bottom: 6px; }
-  .digital-display { min-height: 42px; }
-  .bpm-number { font-size: 38px; }
-  .beat-display { margin-top: 5px; padding-top: 5px; }
-  .beat-dot { height: 25px; }
-  .tach { width: min(100%, 320px); }
-  .dial-section { padding-top: 2px; }
-  .transport { padding-top: 6px; padding-bottom: 6px; }
-  .presets-row { min-height: 34px; }
-  .control { padding-top: 6px; padding-bottom: 6px; }
-  .tap-btn { min-height: 29px; margin-top: 6px; }
-}
-
-@media (max-height: 650px) {
+@media (max-height: 650px) and (min-width: 391px) {
   body { align-items: flex-start; padding-top: 5px; padding-bottom: 5px; }
-  .nameplate { min-height: 29px; }
-  .tagline { display: none; }
-  .instrument { padding-top: 7px; padding-bottom: 7px; }
-  .instrument-topline { height: 12px; font-size: 7px; }
-  .screen { padding: 6px 8px; }
-  .readout-label { margin-bottom: 2px; }
-  .digital-display { min-height: 36px; }
-  .bpm-number { font-size: 32px; }
-  .tempo-stats { font-size: 8px; }
-  .meta-item { gap: 3px; }
-  .meta-item strong { font-size: 18px; }
-  .beat-display { margin-top: 4px; padding-top: 4px; }
-  .beat-dot { height: 21px; }
-  .beat-legend { display: none; }
-  .tach { width: min(100%, 285px); }
-  .dial-section { padding-top: 0; padding-bottom: 0; }
-  .dial-hint { font-size: 7px; }
-  .transport { padding-top: 5px; padding-bottom: 5px; }
-  .step-btn, .play-btn { height: 27px; }
-  .presets-row { min-height: 29px; }
-  .presets { padding-top: 3px; padding-bottom: 3px; }
-  .presets button { padding: 3px 5px; }
-  .control { min-height: 44px; padding: 4px 6px; gap: 4px; }
-  .stepper, .control select { height: 24px; }
-  .stepper button { width: 19px; height: 19px; }
-  .tap-btn { min-height: 26px; margin-top: 5px; padding-top: 4px; padding-bottom: 4px; }
-}
-
-@media (max-width: 390px) and (max-height: 700px) {
-  body { padding-top: 5px; padding-bottom: 5px; }
-  .tach { width: min(100%, 260px); }
+  .nameplate { min-height: 30px; padding-bottom: 4px; }
+  .instrument { padding-top: 8px; padding-bottom: 8px; }
+  .tempo-screen { padding-top: 7px; padding-bottom: 6px; }
+  .bpm-number { height: 48px; font-size: 42px; }
+  .play-btn { width: 44px; height: 44px; }
+  .beat-display { margin-top: 5px; padding-top: 5px; }
+  .beat-dot { height: 29px; }
+  .settings { margin-top: 7px; }
+  .control { min-height: 52px; padding-top: 5px; padding-bottom: 5px; }
+  .sound-row { min-height: 48px; padding-top: 5px; padding-bottom: 5px; }
+  .tap-btn { min-height: 32px; margin-top: 7px; }
 }
