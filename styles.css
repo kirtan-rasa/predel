@@ -64,8 +64,42 @@
   --button-text: #33485e;
 }
 
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --page: #e9eef3;
+    --page-top: #dce5ed;
+    --glow: rgba(255, 255, 255, .85);
+    --panel: #f8fafc;
+    --panel-raised: #ffffff;
+    --panel-soft: #f0f4f8;
+    --surface: #f0f4f8;
+    --surface-2: #ffffff;
+    --border: #d2dce6;
+    --border-strong: #b7c6d5;
+    --text: #1d2b3b;
+    --muted: #64758a;
+    --muted-2: #8797a9;
+    --accent: #9c7956;
+    --accent-bright: #7e6043;
+    --accent-blue: #477fae;
+    --teal: #258875;
+    --danger: #be5955;
+    --shadow: 0 22px 54px rgba(50, 70, 92, .13);
+    --dial-track: #d9e2eb;
+    --dial-tick: #6f8399;
+    --dial-tick-2: #c2cfdb;
+    --dial-label: #73869a;
+    --needle: #23364a;
+    --lcd: #e8eef4;
+    --lcd-line: #c7d3df;
+    --button: #e7edf3;
+    --button-hover: #dce6ef;
+    --button-text: #33485e;
+  }
+}
+
 :root[data-theme="dark"] { color-scheme: dark; }
-:root:not([data-theme]) { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 
