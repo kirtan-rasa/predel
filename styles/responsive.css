@@ -1,52 +1,95 @@
-@media (max-width: 520px) {
-  body { padding: 10px 8px; }
-  .stage { max-width: 490px; }
-  .nameplate { min-height: 37px; padding-bottom: 6px; }
-  .instrument { padding: 9px; border-radius: 10px; }
-  .tempo-screen { padding: 10px 10px 9px; }
-  .tempo-main { grid-template-columns: minmax(0, 1fr) 54px; gap: 8px; }
-  .bpm-number { height: 58px; font-size: clamp(42px, 12vw, 58px); }
-  .play-btn { width: 51px; height: 51px; }
-  .beat-dot { height: 36px; }
-  .control { padding-left: 7px; padding-right: 7px; }
-  .sound-row { gap: 9px; padding-left: 7px; padding-right: 7px; }
-  .reminder-toggle { font-size: 8px; }
-  .test-sound-btn { padding: 0 6px; font-size: 6px; }
+@media (max-width: 680px) {
+  body { padding: 12px 8px; }
+  .stage { max-width: 100%; }
+  .nameplate { min-height: 39px; padding: 0 5px 7px; }
+  .instrument { padding: 11px; border-radius: 11px; }
+  .tempo-screen { padding: 13px 13px 11px; }
+  .tempo-main { grid-template-columns: minmax(0, 1fr) 58px 150px; gap: 11px; }
+  .bpm-number { height: 76px; font-size: clamp(56px, 10vw, 72px); }
+  .play-btn { width: 56px; height: 56px; }
+  .tap-btn { min-height: 50px; padding: 6px 9px; }
+  .beat-display { margin-top: 12px; }
+  .beat-dot { height: 46px; }
+  .control { padding-left: 9px; padding-right: 9px; }
+  .sound-row { gap: 12px; padding-left: 9px; padding-right: 9px; }
 }
 
-@media (max-width: 390px) {
-  .brand { font-size: 17px; }
-  .instrument { padding: 7px; }
-  .tempo-screen { padding: 8px; }
-  .tempo-main { grid-template-columns: minmax(0, 1fr) 47px; }
-  .bpm-number { height: 51px; font-size: 40px; }
-  .play-btn { width: 45px; height: 45px; }
-  .beat-heading { align-items: flex-start; flex-direction: column; gap: 2px; }
+@media (max-width: 520px) {
+  .tempo-screen { padding: 11px 10px 10px; }
+  .tempo-main { grid-template-columns: minmax(0, 1fr) 48px; gap: 9px; }
+  .tempo-input-wrap { grid-column: 1; grid-row: 1; }
+  .play-btn { grid-column: 2; grid-row: 1; width: 46px; height: 46px; }
+  .tap-btn {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 37px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bpm-number { height: 56px; font-size: clamp(44px, 12vw, 62px); }
+  .tempo-stats { margin-top: 2px; }
+  .beat-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
   .beat-hint { font-size: 6px; }
-  .beat-grid { gap: 3px; }
-  .beat-dot { height: 32px; padding-left: 6px; }
-  .beat-legend { gap: 5px 8px; font-size: 6px; }
-  .control-grid { grid-template-columns: 1fr 1fr; }
-  .control { min-height: 57px; padding: 7px 8px; }
-  .control:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-  .subdivision-control { border-left: 1px solid var(--line) !important; }
-  .sound-row { grid-template-columns: 1fr; gap: 10px; }
+  .beat-grid { gap: 4px; }
+  .beat-dot { height: 38px; padding: 0 7px; }
+  .beat-legend { gap: 6px 10px; font-size: 7px; }
+  .control-grid { grid-template-columns: 1fr 1.55fr; }
+  .control { min-height: 63px; padding: 8px 9px; }
+  .sound-control { grid-column: 1 / -1; border-top: 1px solid var(--line); border-left: 0 !important; }
+  .sound-control select { max-width: 100%; }
+  .sound-row { grid-template-columns: 1fr; gap: 13px; padding: 10px 9px; }
   .sound-tools { justify-content: space-between; }
   .reminder-toggle { font-size: 9px; }
-  .test-sound-btn { font-size: 7px; padding: 0 8px; }
 }
 
-@media (max-height: 650px) and (min-width: 391px) {
-  body { align-items: flex-start; padding-top: 5px; padding-bottom: 5px; }
-  .nameplate { min-height: 30px; padding-bottom: 4px; }
-  .instrument { padding-top: 8px; padding-bottom: 8px; }
-  .tempo-screen { padding-top: 7px; padding-bottom: 6px; }
-  .bpm-number { height: 48px; font-size: 42px; }
-  .play-btn { width: 44px; height: 44px; }
-  .beat-display { margin-top: 5px; padding-top: 5px; }
-  .beat-dot { height: 29px; }
+@media (max-width: 360px) {
+  .brand { font-size: 17px; }
+  .instrument { padding: 8px; }
+  .tempo-screen { padding: 9px 8px; }
+  .tempo-main { grid-template-columns: minmax(0, 1fr) 43px; gap: 7px; }
+  .play-btn { width: 42px; height: 42px; }
+  .tap-btn span { font-size: 9px; }
+  .tap-btn small { font-size: 8px; }
+  .bpm-number { font-size: 42px; }
+  .beat-grid { gap: 3px; }
+  .beat-dot { height: 32px; padding: 0 5px; }
+  .beat-dot::before { font-size: 8px; }
+  .beat-legend { gap: 5px 8px; font-size: 6px; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .control select { font-size: 9px; padding: 0 5px; }
+  .sound-tools { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-height: 700px) and (min-width: 681px) {
+  body { align-items: flex-start; padding-top: 8px; padding-bottom: 8px; }
+  .nameplate { min-height: 36px; padding-bottom: 5px; }
+  .instrument { padding-top: 14px; padding-bottom: 13px; }
+  .tempo-screen { padding-top: 13px; padding-bottom: 11px; }
+  .bpm-number { height: 70px; font-size: 68px; }
+  .play-btn { width: 54px; height: 54px; }
+  .tap-btn { min-height: 46px; }
+  .beat-display { margin-top: 9px; padding-top: 8px; }
+  .beat-dot { height: 38px; }
+  .settings { margin-top: 10px; }
+  .control { min-height: 60px; padding-top: 7px; padding-bottom: 7px; }
+  .sound-row { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+}
+
+@media (max-height: 560px) and (min-width: 681px) {
+  body { align-items: flex-start; }
+  .nameplate { min-height: 30px; }
+  .instrument { padding-top: 9px; padding-bottom: 9px; }
+  .tempo-screen { padding: 8px 15px 7px; }
+  .bpm-number { height: 53px; font-size: 52px; }
+  .play-btn { width: 42px; height: 42px; }
+  .tap-btn { min-height: 38px; }
+  .beat-display { margin-top: 6px; padding-top: 6px; }
+  .beat-dot { height: 28px; }
+  .beat-legend { display: none; }
   .settings { margin-top: 7px; }
-  .control { min-height: 52px; padding-top: 5px; padding-bottom: 5px; }
-  .sound-row { min-height: 48px; padding-top: 5px; padding-bottom: 5px; }
-  .tap-btn { min-height: 32px; margin-top: 7px; }
+  .settings-heading { padding-bottom: 5px; }
+  .control { min-height: 49px; padding: 5px 9px; gap: 5px; }
+  .stepper, .control select { height: 27px; }
+  .sound-row { min-height: 42px; padding: 4px 9px; }
 }
