@@ -92,10 +92,10 @@
 
     function updateSubdivision() {
       var labels = {
-        1: "Четверти",
-        2: "Восьмые",
-        3: "Триоли",
-        4: "Шестнадцатые"
+        1: "♩",
+        2: "♪",
+        3: "♪³",
+        4: "♬"
       };
       subdivisionReadout.textContent = labels[state.subdivision];
       subdivisionSelect.value = String(state.subdivision);
@@ -182,7 +182,11 @@
 
     function changeMeter(amount) {
       state.timeSig = Predel.clamp(state.timeSig + amount, 1, 12);
-      var accents = state.accents.slice(0, state.timeSig);
+      if (lastActiveBeat) {
+      lastActiveBeat.classList.remove("active");
+      lastActiveBeat = null;
+    }
+    var accents = state.accents.slice(0, state.timeSig);
       while (accents.length < state.timeSig) {
         accents.push(accents.length === 0 ? 3 : 1);
       }
@@ -297,7 +301,6 @@
 
     themeButton.addEventListener("click", function() {
       if (state.theme === "dark") state.theme = "light";
-      else if (state.theme === "light") state.theme = null;
       else state.theme = "dark";
       applyTheme();
       persist();

@@ -205,7 +205,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .beat-caption { margin-bottom: 6px; }
 .beat-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
   gap: 5px;
 }
 .beat-dot {
