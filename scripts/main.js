@@ -220,10 +220,10 @@
 
     playButton.addEventListener("click", function() {
       updateSoundFeedback("");
-      if (!audio.isPlaying() && !audio.start()) {
-        updateSoundFeedback("Браузер не смог запустить аудио. Проверьте разрешение на воспроизведение звука.");
-      } else if (audio.isPlaying()) {
+      if (audio.isPlaying()) {
         audio.stop();
+      } else if (!audio.start()) {
+        updateSoundFeedback("Браузер не смог запустить аудио. Проверьте разрешение на воспроизведение звука.");
       }
     });
 
