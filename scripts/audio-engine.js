@@ -257,7 +257,7 @@
     }
 
     function getMuteReason(state) {
-      if (state.volume <= 0.01) return "volume";
+      if (state.volume <= 0.05) return "volume";
       var pattern = PATTERNS[state.subdivision] || PATTERNS.quarter;
       var hasSubdivisions = pattern.some(function(event) { return event.at > 0; });
       var allBeatsMuted = state.accents.every(function(level) { return level === 0; });
