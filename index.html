@@ -3,186 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1220">
-  <meta name="description" content="ПРЕДЕЛ — точный метроном с настраиваемыми акцентами, дроблением и темпом до 5000 BPM.">
-  <title>ПРЕДЕЛ — метроном</title>
+  <meta name="theme-color" content="#101a27">
+  <meta name="description" content="ПРЕДЕЛ — метроном с расширенным диапазоном темпа от 1 до 5000 BPM.">
+  <title>ПРЕДЕЛ — метроном до 5000 BPM</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/instrument.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <script defer src="scripts/state.js"></script>
+  <script defer src="scripts/audio-engine.js"></script>
+  <script defer src="scripts/tempo-dial.js"></script>
+  <script defer src="scripts/main.js"></script>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="app-header">
+  <main class="stage">
+    <header class="nameplate">
       <div class="brand-lockup">
         <div class="brand">ПРЕДЕ<span>Л</span></div>
-        <div class="brand-caption">PRECISION METRONOME</div>
+        <div class="tagline">МЕТРОНОМ БЕЗ ОГРАНИЧЕНИЙ</div>
       </div>
-      <div class="header-actions">
-        <span class="play-status" id="playStatus" aria-live="polite">READY</span>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
-        <button class="icon-button help-button" id="helpToggle" type="button" aria-label="Горячие клавиши" title="Горячие клавиши">?</button>
-      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
     </header>
 
-    <section class="panel" id="panel" aria-label="Метроном ПРЕДЕЛ">
-      <div class="panel-topline">
-        <span>MASTER TEMPO</span>
-        <span class="panel-version">01 / CONTROL</span>
+    <section class="instrument" id="panel" aria-label="Метроном ПРЕДЕЛ">
+      <div class="instrument-topline">
+        <span>MASTER / TEMPO</span>
+        <span class="range-note">1 — 5000 BPM</span>
       </div>
 
-      <section class="readout-section" aria-label="Настройка темпа">
-        <div class="tempo-copy">
-          <div class="section-eyebrow">TEMPO</div>
-          <div class="digital-display">
-            <input class="bpm-number" id="bpmInput" type="text" inputmode="numeric" maxlength="4" value="0120" aria-label="Темп в ударах в минуту" autocomplete="off" spellcheck="false">
-            <span class="bpm-unit">BPM</span>
-          </div>
-          <div class="tempo-metrics">
-            <div class="metric">
-              <span>ИНТЕРВАЛ</span>
-              <strong id="msPerBeat">—</strong>
+      <section class="screen" aria-label="Показания метронома">
+        <div class="readout-section">
+          <div class="tempo-main">
+            <label class="readout-label" for="bpmInput">ТЕМП</label>
+            <div class="digital-display">
+              <input class="bpm-number" id="bpmInput" type="text" inputmode="numeric" maxlength="4" value="120" autocomplete="off" spellcheck="false" aria-label="Темп в ударах в минуту">
+              <span class="bpm-unit">BPM</span>
             </div>
-            <div class="metric">
-              <span>ЧАСТОТА</span>
-              <strong id="hzPerBeat">—</strong>
+            <div class="tempo-stats">
+              <span id="msPerBeat">500 ms</span>
+              <span class="stat-divider">·</span>
+              <span id="hzPerBeat">2.00 Hz</span>
             </div>
           </div>
-          <p class="zone-flag" id="zoneFlag" aria-hidden="true">EXTREME TEMPO</p>
+
+          <div class="readout-meta">
+            <div class="meta-item">
+              <span>ТАКТ</span>
+              <strong id="sigReadout">4/4</strong>
+            </div>
+            <div class="meta-item">
+              <span>ДРОБЛЕНИЕ</span>
+              <strong id="subdivisionReadout">Четверти</strong>
+            </div>
+          </div>
         </div>
 
-        <section class="dial-section" aria-label="Регулятор темпа">
-          <svg class="tach" viewBox="0 0 300 270" id="tachSvg" role="slider" aria-label="Регулятор темпа" aria-valuemin="1" aria-valuemax="5000" tabindex="0">
-            <path class="track" id="trackArc"></path>
-            <path class="progress" id="progressArc"></path>
-            <g id="ticksGroup"></g>
-            <circle class="hub" cx="150" cy="150" r="16"></circle>
-            <line class="needle" id="needle" x1="150" y1="150" x2="150" y2="58"></line>
-            <circle class="hub-dot" cx="150" cy="150" r="5"></circle>
-          </svg>
-          <div class="dial-hint">Потяните регулятор или введите темп</div>
-        </section>
+        <div class="beat-display">
+          <div class="beat-caption">АКЦЕНТЫ ДОЛЕЙ</div>
+          <div class="beat-grid" id="beatGrid" aria-label="Нажмите на долю, чтобы изменить акцент"></div>
+        </div>
       </section>
 
-      <div class="transport" aria-label="Управление темпом и воспроизведением">
-        <button class="step-btn" data-step="-100" type="button" aria-label="Уменьшить на 100 BPM">−100</button>
-        <button class="step-btn" data-step="-10" type="button" aria-label="Уменьшить на 10 BPM">−10</button>
-        <button class="step-btn" data-step="-1" type="button" aria-label="Уменьшить на 1 BPM">−1</button>
+      <section class="dial-section" aria-label="Регулятор темпа">
+        <svg class="tach" viewBox="0 0 300 270" id="tachSvg" role="slider" aria-label="Регулятор темпа" aria-valuemin="1" aria-valuemax="5000" aria-valuenow="120" aria-valuetext="120 BPM" tabindex="0">
+          <path class="track" id="trackArc"></path>
+          <path class="progress" id="progressArc"></path>
+          <g id="ticksGroup"></g>
+          <circle class="hub" cx="150" cy="150" r="16"></circle>
+          <line class="needle" id="needle" x1="150" y1="150" x2="150" y2="58"></line>
+          <circle class="hub-dot" cx="150" cy="150" r="5"></circle>
+        </svg>
+        <div class="dial-hint">Потяните за шкалу, чтобы изменить темп</div>
+      </section>
+
+      <div class="transport" aria-label="Управление воспроизведением и темпом">
+        <button class="step-btn" data-step="-100" type="button" aria-label="Уменьшить темп на 100 BPM">−100</button>
+        <button class="step-btn" data-step="-10" type="button" aria-label="Уменьшить темп на 10 BPM">−10</button>
+        <button class="step-btn" data-step="-1" type="button" aria-label="Уменьшить темп на 1 BPM">−1</button>
         <button class="play-btn" id="playBtn" type="button" aria-label="Старт" aria-pressed="false">
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <button class="step-btn" data-step="1" type="button" aria-label="Увеличить на 1 BPM">+1</button>
-        <button class="step-btn" data-step="10" type="button" aria-label="Увеличить на 10 BPM">+10</button>
-        <button class="step-btn" data-step="100" type="button" aria-label="Увеличить на 100 BPM">+100</button>
+        <button class="step-btn" data-step="1" type="button" aria-label="Увеличить темп на 1 BPM">+1</button>
+        <button class="step-btn" data-step="10" type="button" aria-label="Увеличить темп на 10 BPM">+10</button>
+        <button class="step-btn" data-step="100" type="button" aria-label="Увеличить темп на 100 BPM">+100</button>
       </div>
 
-      <nav class="presets-wrap" aria-label="Быстрые значения темпа">
-        <span class="presets-label">PRESETS</span>
-        <div class="presets" id="presets"></div>
-      </nav>
-
-      <div class="workspace-grid">
-        <section class="workspace-card beat-card" aria-labelledby="rhythmTitle">
-          <div class="card-heading">
-            <div>
-              <p class="section-eyebrow">RHYTHM</p>
-              <h2 id="rhythmTitle">Акценты</h2>
-            </div>
-            <div class="stepper" aria-label="Размер такта">
-              <button type="button" id="sigMinus" aria-label="Меньше долей">−</button>
-              <span class="val" id="sigVal">4/4</span>
-              <button type="button" id="sigPlus" aria-label="Больше долей">+</button>
-            </div>
-          </div>
-          <div class="beat-grid" id="beatGrid" aria-label="Акценты долей"></div>
-          <div class="beat-legend" aria-label="Уровни акцента">
-            <span><i class="lvl0"></i>Без звука</span>
-            <span><i class="lvl1"></i>Обычная</span>
-            <span><i class="lvl2"></i>Средняя</span>
-            <span><i class="lvl3"></i>Сильная</span>
-          </div>
-          <p class="card-hint">Выберите долю, затем задайте акцент клавишами 0–3.</p>
-        </section>
-
-        <section class="workspace-card settings-card" aria-labelledby="settingsTitle">
-          <div class="card-heading">
-            <div>
-              <p class="section-eyebrow">SOUND</p>
-              <h2 id="settingsTitle">Настройки</h2>
-            </div>
-          </div>
-          <div class="controls-grid">
-            <div class="control">
-              <label for="subdivision">Дробление</label>
-              <select id="subdivision">
-                <option value="1">Без дробления</option>
-                <option value="2">Восьмые</option>
-                <option value="3">Триоли</option>
-                <option value="4">Шестнадцатые</option>
-              </select>
-            </div>
-            <div class="control">
-              <label for="soundStyle">Звук</label>
-              <select id="soundStyle">
-                <option value="click">Клик</option>
-                <option value="beep">Бип</option>
-                <option value="wood">Дерево</option>
-                <option value="cowbell">Ковбелл</option>
-              </select>
-            </div>
-            <div class="control volume-control">
-              <div class="volume-heading">
-                <label for="volume">Громкость</label>
-                <output id="volumeValue" for="volume">70%</output>
-              </div>
-              <div class="volume-row">
-                <span class="vol-icon" aria-hidden="true">−</span>
-                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Громкость">
-                <span class="vol-icon" aria-hidden="true">+</span>
-              </div>
-            </div>
-          </div>
-          <button class="tap-btn" id="tapBtn" type="button">
-            <span class="tap-main">TAP TEMPO</span>
-            <span class="tap-key">T</span>
-          </button>
-        </section>
+      <div class="presets-row">
+        <span class="presets-label">БЫСТРЫЙ ВЫБОР</span>
+        <div class="presets" id="presets" aria-label="Быстрые значения темпа"></div>
       </div>
+
+      <section class="controls">
+        <div class="control">
+          <label>ТАКТ</label>
+          <div class="stepper">
+            <button type="button" id="sigMinus" aria-label="Меньше долей">−</button>
+            <span class="val" id="sigVal">4/4</span>
+            <button type="button" id="sigPlus" aria-label="Больше долей">+</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="subdivision">ДРОБЛЕНИЕ</label>
+          <select id="subdivision">
+            <option value="1">Четверти</option>
+            <option value="2">Восьмые</option>
+            <option value="3">Триоли</option>
+            <option value="4">Шестнадцатые</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="soundStyle">ЗВУК</label>
+          <select id="soundStyle">
+            <option value="click">Клик</option>
+            <option value="beep">Бип</option>
+            <option value="wood">Дерево</option>
+            <option value="cowbell">Ковбелл</option>
+          </select>
+        </div>
+
+        <div class="control volume-control">
+          <label for="volume">ГРОМКОСТЬ <output id="volumeValue" for="volume">70%</output></label>
+          <div class="volume-row">
+            <span class="vol-icon" aria-hidden="true">−</span>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Громкость">
+            <span class="vol-icon" aria-hidden="true">+</span>
+          </div>
+        </div>
+      </section>
+
+      <button class="tap-btn" id="tapBtn" type="button">
+        <span>TAP TEMPO</span>
+        <small>Нажимайте в ритм</small>
+      </button>
     </section>
-
-    <footer class="app-footer">
-      <span>SPACE <b>PLAY / STOP</b></span>
-      <span class="footer-divider">·</span>
-      <button type="button" id="footerHelp" class="footer-help">? SHORTCUTS</button>
-      <span class="footer-meta">UP TO 5000 BPM</span>
-    </footer>
   </main>
-
-  <dialog class="shortcut-dialog" id="shortcutDialog" aria-labelledby="shortcutTitle">
-    <div class="dialog-heading">
-      <div>
-        <p class="section-eyebrow">QUICK CONTROL</p>
-        <h2 id="shortcutTitle">Горячие клавиши</h2>
-      </div>
-      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть">×</button>
-    </div>
-    <div class="shortcut-list">
-      <div><kbd>Space</kbd><span>Старт / стоп</span></div>
-      <div><kbd>j</kbd><span>Темп −1 BPM</span></div>
-      <div><kbd>k</kbd><span>Темп +1 BPM</span></div>
-      <div><kbd>J</kbd><span>Темп −10 BPM</span></div>
-      <div><kbd>K</kbd><span>Темп +10 BPM</span></div>
-      <div><kbd>[</kbd><span>Предыдущий пресет</span></div>
-      <div><kbd>]</kbd><span>Следующий пресет</span></div>
-      <div><kbd>h</kbd><span>Предыдущая доля</span></div>
-      <div><kbd>l</kbd><span>Следующая доля</span></div>
-      <div><kbd>0–3</kbd><span>Уровень акцента выбранной доли</span></div>
-      <div><kbd>t</kbd><span>Tap tempo</span></div>
-      <div><kbd>r</kbd><span>Сбросить темп на 120 BPM</span></div>
-      <div><kbd>?</kbd><span>Эта памятка</span></div>
-    </div>
-    <p class="dialog-note">Горячие клавиши не перехватываются при вводе текста и настройке полей.</p>
-  </dialog>
 </body>
 </html>

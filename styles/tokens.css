@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --page: #0b111a;
+  --page-top: #172637;
+  --glow: rgba(119, 153, 183, .16);
+  --frame-hi: #35485a;
+  --frame: #1d2b3a;
+  --frame-mid: #172331;
+  --frame-dark: #101a26;
+  --panel-line: #43566a;
+  --surface: #1a2837;
+  --surface-hi: #27394b;
+  --surface-lo: #111c29;
+  --line: #33475b;
+  --line-soft: #253648;
+  --text: #e9eef4;
+  --muted: #9aa9b8;
+  --muted-2: #73869a;
+  --accent: #c6a27d;
+  --accent-hi: #e0c3a2;
+  --accent-deep: #8e6e50;
+  --cyan: #72d0dc;
+  --cyan-soft: #3d8293;
+  --danger: #dc8980;
+  --screen: #07121e;
+  --screen-hi: #0c1928;
+  --screen-line: #40576d;
+  --digit: #dfc19d;
+  --dial-track: #35495d;
+  --dial-tick: #a4b4c3;
+  --dial-tick-2: #536a7f;
+  --dial-label: #9aabba;
+  --needle: #f0f3f6;
+  --button-hi: #34495c;
+  --button: #202f40;
+  --button-lo: #152231;
+  --button-text: #d3dde6;
+  --shadow: 0 22px 65px rgba(0, 0, 0, .48);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #e7edf2;
+  --page-top: #d8e2eb;
+  --glow: rgba(255, 255, 255, .86);
+  --frame-hi: #f8fafc;
+  --frame: #dce5ed;
+  --frame-mid: #e9eef3;
+  --frame-dark: #d1dce5;
+  --panel-line: #aebdca;
+  --surface: #e7edf2;
+  --surface-hi: #f7f9fb;
+  --surface-lo: #dce5ed;
+  --line: #bac8d4;
+  --line-soft: #ccd7e0;
+  --text: #263648;
+  --muted: #5d7083;
+  --muted-2: #788b9d;
+  --accent: #9d7958;
+  --accent-hi: #795b40;
+  --accent-deep: #b28d6b;
+  --cyan: #258da0;
+  --cyan-soft: #7eb8c2;
+  --danger: #b65c55;
+  --screen: #e5edf3;
+  --screen-hi: #f6f9fb;
+  --screen-line: #aab9c7;
+  --digit: #866344;
+  --dial-track: #c6d2dc;
+  --dial-tick: #71879a;
+  --dial-tick-2: #b5c3ce;
+  --dial-label: #6d8193;
+  --needle: #263b50;
+  --button-hi: #f7fafc;
+  --button: #e0e8ef;
+  --button-lo: #d0dbe4;
+  --button-text: #354a5e;
+  --shadow: 0 20px 50px rgba(47, 69, 89, .18);
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+:root:not([data-theme]) { color-scheme: dark; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --page: #e7edf2;
+    --page-top: #d8e2eb;
+    --glow: rgba(255, 255, 255, .86);
+    --frame-hi: #f8fafc;
+    --frame: #dce5ed;
+    --frame-mid: #e9eef3;
+    --frame-dark: #d1dce5;
+    --panel-line: #aebdca;
+    --surface: #e7edf2;
+    --surface-hi: #f7f9fb;
+    --surface-lo: #dce5ed;
+    --line: #bac8d4;
+    --line-soft: #ccd7e0;
+    --text: #263648;
+    --muted: #5d7083;
+    --muted-2: #788b9d;
+    --accent: #9d7958;
+    --accent-hi: #795b40;
+    --accent-deep: #b28d6b;
+    --cyan: #258da0;
+    --cyan-soft: #7eb8c2;
+    --danger: #b65c55;
+    --screen: #e5edf3;
+    --screen-hi: #f6f9fb;
+    --screen-line: #aab9c7;
+    --digit: #866344;
+    --dial-track: #c6d2dc;
+    --dial-tick: #71879a;
+    --dial-tick-2: #b5c3ce;
+    --dial-label: #6d8193;
+    --needle: #263b50;
+    --button-hi: #f7fafc;
+    --button: #e0e8ef;
+    --button-lo: #d0dbe4;
+    --button-text: #354a5e;
+    --shadow: 0 20px 50px rgba(47, 69, 89, .18);
+  }
+}
