@@ -65,6 +65,7 @@
   var tapBtn = document.getElementById("tapBtn");
   var themeToggle = document.getElementById("themeToggle");
   var helpToggle = document.getElementById("helpToggle");
+  var footerHelp = document.getElementById("footerHelp");
   var shortcutDialog = document.getElementById("shortcutDialog");
   var playStatus = document.getElementById("playStatus");
   var volumeValue = document.getElementById("volumeValue");
@@ -228,6 +229,7 @@
       dot.type = "button";
       dot.className = "beat-dot";
       dot.dataset.index = i;
+      dot.dataset.label = String(i+1);
       var level = state.accents[i] !== undefined ? state.accents[i] : 1;
       dot.dataset.level = level;
       dot.setAttribute("aria-label","Доля "+(i+1)+": "+LEVEL_NAMES[level]);
@@ -635,6 +637,7 @@
   }
 
   helpToggle.addEventListener("click", openShortcutHelp);
+  footerHelp.addEventListener("click", openShortcutHelp);
   shortcutDialog.querySelector("[data-close-dialog]").addEventListener("click", function(){
     shortcutDialog.close();
   });

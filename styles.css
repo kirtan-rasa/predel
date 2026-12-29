@@ -502,7 +502,7 @@ body:has(.play-btn.is-playing) .play-status::before {
   transition: transform .12s ease, border-color .14s ease, background .14s ease, box-shadow .14s ease;
 }
 .beat-dot::before {
-  content: attr(data-index);
+  content: attr(data-label);
   position: absolute;
   top: 2px;
   left: 4px;
